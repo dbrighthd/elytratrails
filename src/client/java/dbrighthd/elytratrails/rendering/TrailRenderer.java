@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -24,6 +25,7 @@ import org.joml.Vector3f;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -73,9 +75,50 @@ public class TrailRenderer {
         modConfig = getConfig();
         cameraPosition = camera.position();
         for (Trail trail : manager.trails()) {
-            List<Trail.Point> points = trail.points();
-            int size = points.size();
-            if (size < 4 && !modConfig.debugRender) continue;
+            List<Trail.Point> points;
+            int size = trail.points().size();
+            if (size < 4)
+            {
+                if(size > 1 && modConfig.firstFourLinear)
+                {
+                    //this sucks
+                    if(size == 2)
+                    {
+                        Trail.Point pointOne = trail.points().getFirst();
+                        Trail.Point pointFour = trail.points().getLast();
+                        Vec3 pointTwoVec = Mth.lerp(0.75,pointOne.pos(),pointFour.pos());
+                        Vec3 pointThreeVec = Mth.lerp(0.25,pointOne.pos(),pointFour.pos());
+                        Trail.Point pointTwo = new Trail.Point(pointTwoVec,pointOne.epoch(),pointOne.speedData(), pointOne.visible(), pointOne.posAtEmission(), pointOne.light());
+                        Trail.Point pointThree = new Trail.Point(pointThreeVec,pointFour.epoch(), pointFour.speedData(), pointFour.visible(), pointFour.posAtEmission(), pointFour.light());
+                        points = List.of(pointOne,pointTwo,pointThree,pointFour);
+                    }
+                    else
+                    {
+                        Trail.Point pointOne = trail.points().getFirst();
+                        Trail.Point pointMid = trail.points().get(1);
+                        Trail.Point pointFour = trail.points().getLast();
+                        Vec3 pointTwoVec = Mth.lerp(0.5,pointOne.pos(),pointMid.pos());
+                        Vec3 pointThreeVec = Mth.lerp(0.5,pointMid.pos(),pointFour.pos());
+                        Trail.Point pointTwo = new Trail.Point(pointTwoVec,pointOne.epoch(),pointOne.speedData(), pointOne.visible(), pointOne.posAtEmission(), pointOne.light());
+                        Trail.Point pointThree = new Trail.Point(pointThreeVec,pointFour.epoch(), pointFour.speedData(), pointFour.visible(), pointFour.posAtEmission(), pointFour.light());
+                        points = List.of(pointOne,pointTwo,pointThree,pointFour);
+                    }
+
+                }
+                else if(!modConfig.debugRender)
+                {
+                    continue;
+                }
+                else
+                {
+                    points = trail.points();
+                }
+            }
+            else
+            {
+                points = trail.points();
+            }
+
 
             ResolvedTrailSettings trailSettings = trail.config();
             RenderType renderType = trail.renderType();

@@ -16,6 +16,8 @@
   "text.elytratrails.option.arrowOvershoot" : "Arrow Overshoot",
   "text.elytratrails.option.arrowOvershoot.@Tooltip" : "Overshoot arrows for trails",
 
+  "text.elytratrails.option.firstFourLinear" : "Render first four non-spline points",
+  "text.elytratrails.option.firstFourLinear.@Tooltip" : "Renders the first four non-spline points somewhat linearly",
 
   "text.elytratrails.option.debugRender": "Debug Render",
   "text.elytratrails.option.debugRender.@Tooltip": "Render dots at trail points. GREEN: Wingtip/last trail point, RED: trail point YELLOW: end of trail, BLUE: spline point",

@@ -479,6 +479,11 @@ public class ConfigScreenBuilder {
                 .setTooltip(Component.translatable("text.elytratrails.option.simplifyLighting.@Tooltip"))
                 .setSaveConsumer(newValue -> config.simplifyLighting = newValue)
                 .build());
+        debug.addEntry(entryBuilder.startBooleanToggle(Component.translatable("text.elytratrails.option.firstFourLinear"), config.firstFourLinear)
+                .setDefaultValue(defaultModConfig.firstFourLinear)
+                .setTooltip(Component.translatable("text.elytratrails.option.firstFourLinear.@Tooltip"))
+                .setSaveConsumer(newValue -> config.firstFourLinear = newValue)
+                .build());
         debug.addEntry(entryBuilder.startBooleanToggle(Component.translatable("text.elytratrails.option.fixFallFlyingCrouchBug"), config.fixFallFlyingCrouchBug)
                 .setDefaultValue(defaultModConfig.fixFallFlyingCrouchBug)
                 .setTooltip(Component.translatable("text.elytratrails.option.fixFallFlyingCrouchBug.@Tooltip"))

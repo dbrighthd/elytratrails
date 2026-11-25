@@ -20,6 +20,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
@@ -56,7 +57,7 @@ public class TrailManager {
         this.sampler = sampler;
 
         ClientTickEvents.END_CLIENT_TICK.register(this::removeDeadPoints);
-        ClientTickEvents.END_LEVEL_TICK.register(ArrowHandler::stepFakeArrows);
+        //ClientTickEvents.START_LEVEL_TICK.register(ArrowHandler::stepFakeArrows);
         LevelExtractionEvents.END_EXTRACTION.register(_ -> {
             modConfig = getConfig();
             now = ElytraTimeUtil.currentMillis();
@@ -96,7 +97,7 @@ public class TrailManager {
             }
         }
     }
-    //This might not be a good way to make a 3d direction b ased on position, but its what I could think of
+    //This might not be a good way to make a 3d direction based on position, but its what I could think of
     Vec3 positionToWindVector(Trail.Point point)
     {
         double t = now * (modConfig.windTimeScale * 0.0001);
@@ -286,10 +287,10 @@ public class TrailManager {
     private void gatherEntityTrails(Minecraft ctx, boolean recordEmitter) {
         if (ctx.level == null) return;
         gatherEntityTrailsInIterable(ctx,recordEmitter,ctx.level.entitiesForRendering(), false);
-        gatherEntityTrailsInIterable(ctx,recordEmitter, ArrowHandler.getFakeArrows(ctx.level,ctx.getDeltaTracker().getGameTimeDeltaPartialTick(false)), true);
+        ArrowHandler.tickArrows(ctx.getDeltaTracker().getGameTimeDeltaPartialTick(false));
     }
 
-    private void gatherEntityTrailsInIterable(Minecraft ctx, boolean recordEmitter, Iterable<Entity> entities, boolean fake)
+    public void gatherEntityTrailsInIterable(Minecraft ctx, boolean recordEmitter, Iterable<Entity> entities, boolean fake)
     {
         for (Entity entity : entities) {
             if (entity instanceof Avatar) {
@@ -352,7 +353,9 @@ public class TrailManager {
                     trail.points().add(new Trail.Point(emitter.position(), new PlayerSpeedData(speed, 0, false), emitter.visible(), modConfig.simplifyLighting ? LightCoordsUtil.getLightCoords(ctx.level, BlockPos.containing(emitter.position())) : LightCoordsUtil.FULL_BRIGHT));
                 }
             } else {
-                stopTrail(eid);
+                if(!(entity instanceof AbstractArrow && modConfig.arrowOvershoot)) {
+                    stopTrail(eid);
+                }
             }
         }
     }
