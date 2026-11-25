@@ -57,14 +57,13 @@ public class TrailManager {
         this.sampler = sampler;
 
         ClientTickEvents.END_CLIENT_TICK.register(this::removeDeadPoints);
-        //ClientTickEvents.START_LEVEL_TICK.register(ArrowHandler::stepFakeArrows);
         LevelExtractionEvents.END_EXTRACTION.register(_ -> {
             modConfig = getConfig();
             now = ElytraTimeUtil.currentMillis();
             deltaT = now - past;
             doWindOffset();
             boolean recordEmitters = true;
-            if ((now - lastSample) < (1000f / modConfig.maxSamplePerSecond)) {
+            if ((now - lastSample) < (long)(1000f / modConfig.maxSamplePerSecond)) {
                 if (modConfig.alwaysSnapTrail) {
                     recordEmitters = false;
                 } else {
