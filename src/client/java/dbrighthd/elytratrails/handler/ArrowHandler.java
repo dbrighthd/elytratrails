@@ -1,8 +1,6 @@
 package dbrighthd.elytratrails.handler;
 
 import dbrighthd.elytratrails.util.ElytraTimeUtil;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
@@ -14,12 +12,11 @@ import static dbrighthd.elytratrails.config.ConfigManager.getConfig;
 
 
 public class ArrowHandler {
-    public record ArrowData(Vec3 knownPos, float xRot, float yRot, Vec3 nextPosGuess, long tickAdded, Vec3 knownDeltaMovement){}
-
-
     public static List<ArrowAndTick> fakeArrows = new ArrayList<>();
+
+
     //for those new to the stream, "calc" is slang for "calculate"
-    public static void addAndCalcFakeArrow(Projectile arrow, Entity target, ClientLevel level) {
+    public static void addAndCalcFakeArrow(Projectile arrow, Entity target) {
         if(!getConfig().arrowOvershoot)
         {
             return;

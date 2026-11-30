@@ -47,6 +47,10 @@ public class TwirlData {
      */
     public void updateTwirl(long currentMillis)
     {
+        if(twirlQueue.size() > 5) //fast forwarded in flashback and got too many packets
+        {
+            twirlQueue.clear();
+        }
         if(twirlQueue.isEmpty())
         {
             handleEmptyQueue(currentMillis);

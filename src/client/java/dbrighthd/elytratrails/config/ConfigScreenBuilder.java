@@ -479,6 +479,12 @@ public class ConfigScreenBuilder {
                 .setTooltip(Component.translatable("text.elytratrails.option.simplifyLighting.@Tooltip"))
                 .setSaveConsumer(newValue -> config.simplifyLighting = newValue)
                 .build());
+        debug.addEntry(entryBuilder.startBooleanToggle(Component.translatable("text.elytratrails.option.useVanillaRendertypes"), config.useVanillaRendertypes)
+                .setDefaultValue(defaultModConfig.useVanillaRendertypes)
+                .setTooltip(Component.translatable("text.elytratrails.option.useVanillaRendertypes.@Tooltip"))
+                .setSaveConsumer(newValue -> config.useVanillaRendertypes = newValue)
+                .requireRestart()
+                .build());
         debug.addEntry(entryBuilder.startBooleanToggle(Component.translatable("text.elytratrails.option.firstFourLinear"), config.firstFourLinear)
                 .setDefaultValue(defaultModConfig.firstFourLinear)
                 .setTooltip(Component.translatable("text.elytratrails.option.firstFourLinear.@Tooltip"))
@@ -645,6 +651,7 @@ public class ConfigScreenBuilder {
         advancedOptions.add(entryBuilder.startBooleanToggle(option("wireframeTrails", suffix), targetConfig.wireframeTrails)
                 .setDefaultValue(ConfigScreenBuilder.defaultConfig.wireframeTrails)
                 .setTooltip(tooltip("wireframeTrails", suffix))
+                .setRequirement(() -> !getConfig().useVanillaRendertypes)
                 .setSaveConsumer(newValue -> targetConfig.wireframeTrails = newValue)
                 .build());
 

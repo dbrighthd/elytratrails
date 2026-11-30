@@ -66,9 +66,6 @@ public class ModelTransformationUtil {
         double vz = vel.z;
 
         double speedSqr = vel.lengthSqr();
-        if (speedSqr < 1.0e-12) {
-            return 1.0f;
-        }
 
         double invSpeed = Mth.invSqrt((float) speedSqr);
         double velHoriz = Math.sqrt(vx * vx + vz * vz) * invSpeed;

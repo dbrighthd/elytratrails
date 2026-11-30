@@ -1,11 +1,13 @@
 package dbrighthd.elytratrails.rendering;
 
+import dbrighthd.elytratrails.config.ConfigManager;
 import dbrighthd.elytratrails.config.pack.ResolvedTrailSettings;
 import dbrighthd.elytratrails.config.pack.TrailPackConfigManager;
 import dbrighthd.elytratrails.network.ClientPlayerConfigStore;
 import dbrighthd.elytratrails.network.PlayerConfig;
 import dbrighthd.elytratrails.util.ElytraTimeUtil;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -41,9 +43,19 @@ public record Trail(Identifier texture, List<Point> points, ResolvedTrailSetting
             return new Point(pos.add(offset), epoch, speedData, visible, posAtEmission, light);
         }
     }
-
     private static RenderType getRenderType(Identifier texture, ResolvedTrailSettings trailSettings) {
-        if (trailSettings.glowingTrails()) {
+        if(ConfigManager.getConfig().useVanillaRendertypes) {
+            if (trailSettings.glowingTrails()) {
+                return RenderTypes.entityTranslucentEmissive(texture);
+            } else {
+                if (trailSettings.translucentTrails()) {
+                    return RenderTypes.entityTranslucent(texture);
+                } else {
+                    return RenderTypes.entityCutout(texture);
+                }
+            }
+        }
+        else if (trailSettings.glowingTrails()) {
             if (trailSettings.translucentTrails()) {
                 if (trailSettings.wireframeTrails()) {
                     return TrailPipelines.entityTranslucentEmissiveWireFrame(texture);
