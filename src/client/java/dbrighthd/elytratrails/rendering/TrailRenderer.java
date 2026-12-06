@@ -352,9 +352,10 @@ public class TrailRenderer {
             }
 
             if (trailSettings.enableRandomWidth()) {
-                scaleStart = scaleStart * (float) trailSettings.randomWidthVariation() * ((perlinNoise.get(startPos.x , startPos.y, startPos.z)) + 1);
-                scaleEnd = scaleEnd * (float) trailSettings.randomWidthVariation() * ((perlinNoise.get(endPos.x, endPos.y, endPos.z)) + 1);
-
+                    float maxTrailScaleStart = (float)(scaleStart * (trailSettings.randomWidthVariation() +1));
+                    float maxTrailScaleEnd = (float)(scaleEnd * (trailSettings.randomWidthVariation() +1));
+                    scaleStart = Mth.lerp((perlinNoise.get(startPos.x , startPos.y, startPos.z)+1)/2,scaleStart,maxTrailScaleStart);
+                    scaleEnd = Mth.lerp((perlinNoise.get(endPos.x , endPos.y, endPos.z)+1)/2,scaleEnd,maxTrailScaleEnd);
             }
             if (trailSettings.increaseWidthOverTime()) {
                 scaleStart *= getWidthOverTimeScale(start, currentTime, (long) (trailLifetimeMillis), trailSettings);
