@@ -26,8 +26,18 @@ public class ClientLevelEntityRemovalMixin {
 
     @Inject(method = "removeEntity", at = @At("HEAD"), cancellable = true)
     private void elytraTrails$onRemoveEntity(int entityId, Entity.RemovalReason reason, CallbackInfo ci) {
-        Entity entity = Minecraft.getInstance().level.getEntity(entityId);
-        if(!(entity instanceof Projectile arrow && getConfig().arrowOvershoot))
+        if(!getConfig().arrowOvershoot)
+        {
+            TrailSystem.getTrailManager().stopTrail(entityId);
+            return;
+        }
+        ClientLevel level = Minecraft.getInstance().level;
+        if(level == null)
+        {
+            return;
+        }
+        Entity entity = level.getEntity(entityId);
+        if(!(entity instanceof Projectile arrow))
         {
             TrailSystem.getTrailManager().stopTrail(entityId);
         }
