@@ -15,18 +15,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.network.protocol.game.ServerboundAttackPacket;
-import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -290,11 +285,11 @@ public class TrailManager {
 
     private void gatherEntityTrails(Minecraft ctx, boolean recordEmitter) {
         if (ctx.level == null) return;
-        gatherEntityTrailsInIterable(ctx,recordEmitter,ctx.level.entitiesForRendering(), false);
+        gatherEntityTrailsInIterable(ctx,recordEmitter,ctx.level.entitiesForRendering());
         ArrowHandler.tickArrows(ctx.getDeltaTracker().getGameTimeDeltaPartialTick(false));
     }
 
-    public void gatherEntityTrailsInIterable(Minecraft ctx, boolean recordEmitter, Iterable<Entity> entities, boolean fake)
+    public void gatherEntityTrailsInIterable(Minecraft ctx, boolean recordEmitter, Iterable<Entity> entities)
     {
         for (Entity entity : entities) {
             if (entity instanceof Avatar) {

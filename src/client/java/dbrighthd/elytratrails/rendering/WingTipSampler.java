@@ -1,6 +1,7 @@
 package dbrighthd.elytratrails.rendering;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dbrighthd.elytratrails.ElytraTrails;
 import dbrighthd.elytratrails.api.ElytraTrailsAPI;
 import dbrighthd.elytratrails.compat.ModStatuses;
 import dbrighthd.elytratrails.compat.cpm.CpmModelStorage;
@@ -8,6 +9,7 @@ import dbrighthd.elytratrails.compat.emf.EmfAnimationHooks;
 import dbrighthd.elytratrails.compat.emf.EmfWingTipHooks;
 import dbrighthd.elytratrails.config.ModConfig;
 import dbrighthd.elytratrails.config.pack.ResolvedSampleSettings;
+import dbrighthd.elytratrails.config.pack.TrailPackConfigManager;
 import dbrighthd.elytratrails.network.ClientPlayerConfigStore;
 import dbrighthd.elytratrails.network.PlayerConfig;
 import dbrighthd.elytratrails.util.ModelTransformationUtil;
@@ -169,9 +171,8 @@ public class WingTipSampler {
         basePose.last().set(entitySubmit.pose());
 
         Vec3 entityWorldOffset = new Vec3(entityRenderState.x, entityRenderState.y, entityRenderState.z);
-        ModelPart animatedRoot = tryGetAnimatedEntityRoot(entityModel, entity, entityRenderState);
+        ModelPart animatedRoot = (TrailPackConfigManager.doesEntityHaveOverrides(entity) && !TrailPackConfigManager.doesEntityHaveEmfTrails(entity)) ? null : tryGetAnimatedEntityRoot(entityModel, entity, entityRenderState);
         int eid = entity.getId();
-
         if (!ElytraTrailsAPI.entityHasAnyTrailOverrides(entity) && ModStatuses.EMF_LOADED && config.emfSupport) {
             int variant = getModelVariantFromModel(entityModel);
 
