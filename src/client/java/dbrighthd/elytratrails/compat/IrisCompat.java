@@ -1,9 +1,14 @@
 package dbrighthd.elytratrails.compat;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dbrighthd.elytratrails.rendering.TrailPipelines;
 import net.fabricmc.loader.api.FabricLoader;
 import net.irisshaders.iris.api.v0.IrisApi;
 import net.irisshaders.iris.api.v0.IrisProgram;
+import net.irisshaders.iris.pipeline.IrisPipelines;
+import net.irisshaders.iris.pipeline.programs.ShaderKey;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 
 import static dbrighthd.elytratrails.ElytraTrailsClient.getConfig;
 
@@ -15,22 +20,14 @@ public class IrisCompat {
     }
 
     public static void registerPipelines() {
-        if (getConfig().useVanillaRendertypes)
-        {
-            return;
-        }
         if (getConfig().alwaysGlowWhenShaderTranslucent) {
-            IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_CULL, IrisProgram.EMISSIVE_ENTITIES);
-            IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_CULL_WIREFRAME, IrisProgram.EMISSIVE_ENTITIES);
+            IrisApi.getInstance().assignPipeline(entityPipeline(TrailPipelines.TRANSLUCENT), IrisProgram.EMISSIVE_ENTITIES);
         } else {
-            IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_CULL, IrisProgram.ENTITIES_TRANSLUCENT);
-            IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_CULL_WIREFRAME, IrisProgram.ENTITIES_TRANSLUCENT);
+            IrisApi.getInstance().assignPipeline(entityPipeline(TrailPipelines.TRANSLUCENT), IrisProgram.ENTITIES_TRANSLUCENT);
         }
-        IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_CUTOUT_EMISSIVE_UNLIT, IrisProgram.EMISSIVE_ENTITIES);
-        IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_EMISSIVE_UNLIT, IrisProgram.EMISSIVE_ENTITIES);
-        IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_CUTOUT_EMISSIVE_UNLIT_WIREFRAME, IrisProgram.EMISSIVE_ENTITIES);
-        IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_EMISSIVE_UNLIT_WIREFRAME, IrisProgram.EMISSIVE_ENTITIES);
-        IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_CUTOUT_LIT, IrisProgram.ENTITIES);
+        IrisApi.getInstance().assignPipeline(entityPipeline(TrailPipelines.CUTOUT_EMISSIVE_UNLIT), IrisProgram.EMISSIVE_ENTITIES);
+        IrisApi.getInstance().assignPipeline(entityPipeline(TrailPipelines.TRANSLUCENT_EMISSIVE_UNLIT), IrisProgram.EMISSIVE_ENTITIES);
+        IrisApi.getInstance().assignPipeline(entityPipeline(TrailPipelines.CUTOUT), IrisProgram.ENTITIES);
     }
 
     public static boolean isShadowPassing() {
@@ -40,5 +37,10 @@ public class IrisCompat {
     public static boolean isUsingShaders() {
         return IrisApi.getInstance().isShaderPackInUse();
     }
+
+    private static RenderPipeline entityPipeline(EntityRenderPipelineVariant variant) {
+        return RenderPipelines.entity(new RenderPipelines.EntityParameters(variant, null));
+    }
+
 
 }

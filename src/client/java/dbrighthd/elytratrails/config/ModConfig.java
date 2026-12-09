@@ -94,14 +94,6 @@ public class ModConfig {
 
     public boolean useVanillaRendertypes = false;
 
-    public LegacyTrailRender useOldRenderer = LegacyTrailRender.SHADERS;
-
-    public enum LegacyTrailRender {
-        SHADERS,
-        NEVER,
-        ALWAYS
-    }
-
     public void validate() {
         if (clientPlayerConfig == null) {
             clientPlayerConfig = ClientConfig.getDefaultClientConfig();

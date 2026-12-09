@@ -4,6 +4,7 @@ import com.google.gson.TypeAdapter;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.core.particles.ParticleOptions;
 
 import java.io.IOException;
@@ -25,6 +26,10 @@ public class ParticleAdapter extends TypeAdapter<ParticleOptions> {
             return null;
         }
         String particleString = jsonReader.nextString();
-        return decodeParticle(particleString);
+        try {
+            return decodeParticle(particleString);
+        } catch (CommandSyntaxException e) {
+            return null;
+        }
     }
 }

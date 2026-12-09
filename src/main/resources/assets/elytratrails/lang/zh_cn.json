@@ -1,0 +1,535 @@
+{
+  "text.elytratrails.animation.twirl_angle" : "twirl_angle",
+  "text.elytratrails.animation.twirl_angle_explanation" : "[鞘翅尾迹模组] 实体使用鞘翅尾迹模组旋转时的当前角度（弧度）。",
+
+  "text.elytratrails.animation.twirl_state" : "twirl_state",
+  "text.elytratrails.animation.twirl_state_explanation" : "[鞘翅尾迹模组] 旋转进度。0-1：缓入，1-2：旋转中间过程，2-3：缓出",
+
+  "text.elytratrails.category.elytra.@Tooltip": "影响你自己尾迹的设置。",
+  "text.elytratrails.category.others.@Tooltip": "用于其他玩家/实体的默认值（被资源包覆盖时除外）。",
+  "text.elytratrails.category.server.@Tooltip": "针对从其他玩家接收的设置，网络传输与安全限制。",
+  "text.elytratrails.category.particles.@Tooltip": "飞行时可选的粒子效果。",
+
+  "text.elytratrails.option.debugRender": "调试渲染",
+  "text.elytratrails.option.debugRender.@Tooltip": "在尾迹采样点上渲染圆点。绿色：翼尖/最后一个尾迹点，红色：尾迹点，黄色：尾迹末端，蓝色：样条点",
+
+  "text.elytratrails.option.windTimeScale" : "风向变化速率",
+  "text.elytratrails.option.windTimeScale.@Tooltip" : "方向随时间变化的快慢（0 表示静态向量场）。建议取值 0-1",
+
+  "text.elytratrails.option.hideTrailDuringDebugRender" : "调试渲染时隐藏尾迹",
+  "text.elytratrails.option.hideTrailDuringDebugRender.@Tooltip" : "渲染圆点时跳过尾迹渲染",
+
+  "text.elytratrails.title": "鞘翅尾迹模组设置",
+
+  "text.elytratrails.option.enableAllTrails": "启用全部尾迹",
+  "text.elytratrails.option.enableAllTrails.@Tooltip": "总开关：启用/禁用模组中的全部尾迹类型",
+
+  "text.elytratrails.option.translucentTrails": "半透明尾迹",
+  "text.elytratrails.option.translucentTrails.@Tooltip": "允许尾迹使用淡出与不透明度，但可能引发半透明排序问题",
+
+  "text.elytratrails.option.glowingTrails": "发光尾迹",
+  "text.elytratrails.option.glowingTrails.@Tooltip": "让尾迹发光",
+
+  "text.elytratrails.option.wireframeTrails": "网格尾迹",
+  "text.elytratrails.option.wireframeTrails.@Tooltip": "以网格形式显示尾迹（非常细！）",
+
+  "text.elytratrails.option.Preset": "已选预设",
+  "text.elytratrails.option.Preset.@Tooltip": "保存配置时，所选预设会覆盖“你的尾迹”设置",
+
+  "text.elytratrails.option.PresetOthers": "其他玩家的已选预设",
+  "text.elytratrails.option.PresetOthers.@Tooltip": "保存配置时，所选预设会覆盖“其他玩家的尾迹”设置",
+
+  "text.elytratrails.option.skipLengthCheck" : "跳过尾迹长度检查",
+  "text.elytratrails.option.skipLengthCheck.@Tooltip" : "防止因单段过长而移除尾迹（若风力效果导致问题，可启用此项）",
+
+  "text.elytratrails.option.export": "导出为预设",
+  "text.elytratrails.option.export.@Tooltip": "保存配置时将上述设置导出为预设（存放于 config/elytratrails_presets）。必须填写预设名称才能保存",
+
+  "text.elytratrails.option.exportPresetName": "预设名称",
+  "text.elytratrails.option.exportPresetName.@Tooltip": "保存的预设名称（必填）",
+
+  "text.elytratrails.option.constantWidthOnlyAlpha": "固定宽度，改用不透明度",
+  "text.elytratrails.option.constantWidthOnlyAlpha.@Tooltip": "使宽度始终为最大宽度，并将宽度变化改由透明度表现。仅在开启半透明尾迹时生效",
+
+
+  "text.elytratrails.option.enableTrail": "启用鞘翅尾迹",
+  "text.elytratrails.option.enableTrail.@Tooltip": "开关鞘翅尾迹是否渲染",
+
+  "text.elytratrails.option.enableTwirls": "启用旋转",
+  "text.elytratrails.option.enableTwirls.@Tooltip": "开启后，可通过按键进行旋转（请在“控制”中查找对应按键！）",
+
+  "text.elytratrails.option.alwaysShowTrailDuringTwirl": "忽略速度对旋转尾迹的限制",
+  "text.elytratrails.option.alwaysShowTrailDuringTwirl.@Tooltip": "开启后，旋转时始终显示尾迹（忽略“尾迹需求速度”设置）",
+
+  "text.elytratrails.option.firstPersonTwirlCamera": "第一人称相机旋转",
+  "text.elytratrails.option.firstPersonTwirlCamera.@Tooltip": "！！此选项可能引起晕动症！！旋转时在第一人称下转动相机",
+
+
+  "text.elytratrails.option.thirdPersonTwirlCamera": "第三人称相机旋转",
+  "text.elytratrails.option.thirdPersonTwirlCamera.@Tooltip": "！！此选项可能引起晕动症！！旋转时在第三人称下转动相机",
+
+  "text.elytratrails.option.width": "尾迹宽度",
+  "text.elytratrails.option.width.@Tooltip": "尾迹最大宽度（格）",
+
+  "text.elytratrails.option.trailLifetime": "尾迹持续时间",
+  "text.elytratrails.option.trailLifetime.@Tooltip": "尾迹留存时长（秒）",
+
+  "text.elytratrails.option.maxSamplePerSecond": "采样频率",
+  "text.elytratrails.option.maxSamplePerSecond.@Tooltip": "尾迹每秒采样位置的次数",
+
+  "text.elytratrails.option.speedDependentTrail": "尾迹需求速度",
+  "text.elytratrails.option.speedDependentTrail.@Tooltip": "仅在达到特定速度时才显示尾迹（见下方设置）",
+
+  "text.elytratrails.option.trailMinSpeed": "尾迹需求最小速度",
+  "text.elytratrails.option.trailMinSpeed.@Tooltip": "开始显示尾迹的速度（单位大概是格/刻？）",
+
+  "text.elytratrails.option.trailMovesWithElytraAngle": "动态翼尖位置",
+  "text.elytratrails.option.trailMovesWithElytraAngle.@Tooltip": "计算出的翼尖位置是否随鞘翅展开程度变化",
+
+  "text.elytratrails.option.trailMovesWithAngleOfAttack" : "翼尖攻角修正",
+  "text.elytratrails.option.trailMovesWithAngleOfAttack.@Tooltip" : "开启时，尝试依据攻角精确计算翼尖位置；关闭时，尾迹从下方“垂直翼尖位置”指定的位置发出",
+
+  "text.elytratrails.option.enableParticles": "飞行时生成粒子",
+  "text.elytratrails.option.enableParticles.@Tooltip": "飞行时在玩家周围生成粒子，以表现速度",
+
+  "text.elytratrails.option.particlesBlockRadius": "粒子生成范围",
+  "text.elytratrails.option.particlesBlockRadius.@Tooltip": "生成粒子的范围（格）",
+
+  "text.elytratrails.option.particlesVelocityAhead": "粒子前移距离",
+  "text.elytratrails.option.particlesVelocityAhead.@Tooltip": "前方粒子相对你“提前”的距离",
+
+  "text.elytratrails.option.particlesVelocityBackwards": "粒子后退速度",
+  "text.elytratrails.option.particlesVelocityBackwards.@Tooltip": "粒子后退速度相对于玩家速度的倍数",
+
+  "text.elytratrails.option.particle": "显示粒子类型",
+  "text.elytratrails.option.particle.@Tooltip": "飞行时显示的粒子，语法与 /particle 命令相同",
+
+  "text.elytratrails.option.particleSpawnsPerTick": "每刻生成粒子数",
+  "text.elytratrails.option.particleSpawnsPerTick.@Tooltip": "每刻生成多少粒子？",
+
+  "text.elytratrails.option.startRampDistance": "宽度起始过渡距离",
+  "text.elytratrails.option.startRampDistance.@Tooltip": "尾迹需要多长距离才能达到最大宽度？",
+
+  "text.elytratrails.option.endRampDistance": "宽度末端过渡距离",
+  "text.elytratrails.option.endRampDistance.@Tooltip": "从末端算起，尾迹需要多长距离才能收窄到 0？",
+
+  "text.elytratrails.option.enableRandomWidth": "随机宽度变化",
+  "text.elytratrails.option.enableRandomWidth.@Tooltip": "尾迹宽度是否加入随机因素？",
+
+  "text.elytratrails.option.randomWidthVariation": "宽度变化幅度",
+  "text.elytratrails.option.randomWidthVariation.@Tooltip": "宽度随随机数变化的幅度",
+
+  "text.elytratrails.option.fadeStart": "尾迹起点淡入",
+  "text.elytratrails.option.fadeStart.@Tooltip": "尾迹是否在起点处淡入？（需开启半透明尾迹）",
+
+  "text.elytratrails.option.endDistanceFade": "尾迹末端淡出",
+  "text.elytratrails.option.endDistanceFade.@Tooltip": "尾迹是否按与末端的距离淡出？（需开启半透明尾迹）",
+
+  "text.elytratrails.option.endDistanceFadeAmount": "淡出距离",
+  "text.elytratrails.option.endDistanceFadeAmount.@Tooltip": "距末端多远时开始淡出？",
+
+  "text.elytratrails.option.endDistanceFadeOthersDefault": "尾迹末端淡出",
+  "text.elytratrails.option.endDistanceFadeOthersDefault.@Tooltip": "默认值：尾迹是否按与末端的距离淡出？（需开启半透明尾迹）",
+
+  "text.elytratrails.option.endDistanceFadeAmountOthersDefault": "淡出距离",
+  "text.elytratrails.option.endDistanceFadeAmountOthersDefault.@Tooltip": "默认值：距末端多远时开始淡出？",
+
+
+
+  "text.elytratrails.option.fadeStartDistance": "淡入距离",
+  "text.elytratrails.option.fadeStartDistance.@Tooltip": "尾迹淡入需要多长时间？（需开启半透明尾迹）",
+
+  "text.elytratrails.option.lifeTimeFade": "尾迹随时间淡出",
+  "text.elytratrails.option.lifeTimeFade.@Tooltip": "尾迹是否随存在时间逐渐淡出？（需开启半透明尾迹）",
+
+  "text.elytratrails.option.firstPersonFadeTime": "第一人称尾迹淡入时间",
+  "text.elytratrails.option.firstPersonFadeTime.@Tooltip": "第一人称尾迹淡入所需时间（秒）",
+
+  "text.elytratrails.option.fadeFirstPersonTrail": "延迟第一人称尾迹",
+  "text.elytratrails.option.fadeFirstPersonTrail.@Tooltip": "第一人称尾迹延迟淡入，以免干扰视线",
+
+  "text.elytratrails.option.emfSupport": "EMF 模型支持",
+  "text.elytratrails.option.emfSupport.@Tooltip": "开启后将尝试兼容 EMF 模型，可能引发问题",
+
+  "text.elytratrails.option.alwaysSnapTrail": "尾迹吸附至翼尖",
+  "text.elytratrails.option.alwaysSnapTrail.@Tooltip": "！！可能造成卡顿！！查找翼尖以将尾迹吸附到其上。尾迹采样频率较低时观感异常",
+
+  "text.elytratrails.option.cameraDistanceFade": "屏幕尾迹淡化",
+  "text.elytratrails.option.cameraDistanceFade.@Tooltip": "尝试淡化靠近玩家屏幕的尾迹，以免干扰视线",
+
+  "text.elytratrails.option.color": "尾迹颜色",
+  "text.elytratrails.option.color.@Tooltip": "尾迹颜色，十六进制（示例：#FFFFFF）",
+
+  "text.elytratrails.option.alpha": "尾迹不透明度",
+  "text.elytratrails.option.alpha.@Tooltip": "尾迹不透明度",
+
+  "text.elytratrails.option.useColorBoth" : "左右两侧使用相同颜色",
+  "text.elytratrails.option.useColorBoth.@Tooltip" : "左右尾迹均使用“尾迹颜色”与“尾迹不透明度”字段",
+
+  "text.elytratrails.option.colorRight": "右侧尾迹颜色",
+  "text.elytratrails.option.colorRight.@Tooltip": "右侧尾迹颜色，十六进制（示例：#FFFFFF）",
+
+  "text.elytratrails.option.alphaRight": "右侧尾迹不透明度",
+  "text.elytratrails.option.alphaRight.@Tooltip": "右侧尾迹不透明度",
+
+  "text.elytratrails.option.maxOnlineWidth": "联机可视最大宽度",
+  "text.elytratrails.option.maxOnlineWidth.@Tooltip": "接受其他玩家尾迹的最大宽度（格）",
+
+  "text.elytratrails.option.maxOnlineLifetime": "联机最大留存时间",
+  "text.elytratrails.option.maxOnlineLifetime.@Tooltip": "接受其他玩家尾迹的最大留存时间（秒）",
+
+  "text.elytratrails.option.syncWithServer": "同步其他玩家配置",
+  "text.elytratrails.option.syncWithServer.@Tooltip": "启用后，其他玩家的尾迹使用从网络接收到的设置",
+
+  "text.elytratrails.option.shareTrail": "发送尾迹设置",
+  "text.elytratrails.option.shareTrail.@Tooltip[0]": "启用后，其他玩家将看到你的尾迹设置",
+  "text.elytratrails.option.shareTrail.@Tooltip[1]": "禁用后，他们将对你使用其默认尾迹设置。",
+
+  "text.elytratrails.option.showTrailToOtherPlayers": "向其他玩家显示尾迹",
+  "text.elytratrails.option.showTrailToOtherPlayers.@Tooltip": "禁用后，完全对其他玩家隐藏你的尾迹",
+
+  "text.elytratrails.option.useSameDefaultsforOthers": "沿用相同默认值",
+  "text.elytratrails.option.useSameDefaultsforOthers.@Tooltip": "启用后，其他实体使用“你的尾迹”设置，而非“其他玩家的尾迹”默认值",
+
+  "text.elytratrails.option.enableTrailOthersDefault": "启用尾迹",
+  "text.elytratrails.option.enableTrailOthersDefault.@Tooltip": "默认值：是否为其他实体/玩家渲染尾迹",
+
+  "text.elytratrails.option.translucentTrailsOthersDefault": "半透明尾迹",
+  "text.elytratrails.option.translucentTrailsOthersDefault.@Tooltip": "默认值：允许尾迹使用淡出与不透明度，但可能引发半透明排序问题",
+
+  "text.elytratrails.option.glowingTrailsOthersDefault": "发光尾迹",
+  "text.elytratrails.option.glowingTrailsOthersDefault.@Tooltip": "默认值：让尾迹发光",
+
+  "text.elytratrails.option.wireframeTrailsOthersDefault": "网格尾迹",
+  "text.elytratrails.option.wireframeTrailsOthersDefault.@Tooltip": "默认值：以网格形式显示尾迹（非常细！）",
+
+  "text.elytratrails.option.enableRandomWidthOthersDefault": "随机宽度变化",
+  "text.elytratrails.option.enableRandomWidthOthersDefault.@Tooltip": "默认值：其他玩家的尾迹是否带有随机宽度变化？",
+
+  "text.elytratrails.option.speedDependentTrailOthersDefault": "尾迹需求速度",
+  "text.elytratrails.option.speedDependentTrailOthersDefault.@Tooltip": "默认值：仅当其他玩家速度足够快时才显示其尾迹",
+
+  "text.elytratrails.option.trailMovesWithElytraAngleOthersDefault": "动态翼尖位置",
+  "text.elytratrails.option.trailMovesWithElytraAngleOthersDefault.@Tooltip": "默认值：其他玩家的翼尖是否随鞘翅角度移动",
+
+  "text.elytratrails.option.trailMovesWithAngleOfAttackOthersDefault" : "翼尖攻角修正",
+  "text.elytratrails.option.trailMovesWithAngleOfAttackOthersDefault.@Tooltip" : "开启时，尝试依据攻角精确计算翼尖位置；关闭时，尾迹始终从垂直方向的中点发出",
+
+  "text.elytratrails.option.cameraDistanceFadeOthersDefault": "屏幕尾迹淡化",
+  "text.elytratrails.option.cameraDistanceFadeOthersDefault.@Tooltip": "默认值：其他玩家尾迹靠近你的屏幕时淡化",
+
+  "text.elytratrails.option.widthOthersDefault": "尾迹宽度",
+  "text.elytratrails.option.widthOthersDefault.@Tooltip": "其他玩家尾迹的默认最大宽度（格）",
+
+  "text.elytratrails.option.trailLifetimeOthersDefault": "尾迹持续时间",
+  "text.elytratrails.option.trailLifetimeOthersDefault.@Tooltip": "其他玩家尾迹的默认留存时间（秒）",
+
+  "text.elytratrails.option.trailMinSpeedOthersDefault": "尾迹需求最小速度",
+  "text.elytratrails.option.trailMinSpeedOthersDefault.@Tooltip": "其他玩家尾迹显示所需的默认最低速度",
+
+  "text.elytratrails.option.startRampDistanceOthersDefault": "宽度起始过渡距离",
+  "text.elytratrails.option.startRampDistanceOthersDefault.@Tooltip": "默认值：其他玩家尾迹达到最大宽度所需的距离",
+
+  "text.elytratrails.option.endRampDistanceOthersDefault": "宽度末端过渡距离",
+  "text.elytratrails.option.endRampDistanceOthersDefault.@Tooltip": "默认值：其他玩家尾迹收窄至 0 宽度所需的距离",
+
+  "text.elytratrails.option.colorOthersDefault": "尾迹颜色",
+  "text.elytratrails.option.colorOthersDefault.@Tooltip": "尾迹默认颜色，十六进制（示例：#FFFFFF）",
+
+  "text.elytratrails.option.useColorBothOthersDefault" : "左右两侧使用相同颜色",
+  "text.elytratrails.option.useColorBothOthersDefault.@Tooltip" : "默认值：左右尾迹均使用“尾迹颜色”与“尾迹不透明度”字段",
+
+  "text.elytratrails.option.colorRightOthersDefault": "右侧尾迹颜色",
+  "text.elytratrails.option.colorRightOthersDefault.@Tooltip": "右侧尾迹的默认颜色，十六进制（示例：#FFFFFF）",
+
+  "text.elytratrails.option.alphaRightOthersDefault": "右侧尾迹不透明度",
+  "text.elytratrails.option.alphaRightOthersDefault.@Tooltip": "右侧尾迹的默认不透明度",
+
+
+  "text.elytratrails.option.alphaOthersDefault": "尾迹不透明度",
+  "text.elytratrails.option.alphaOthersDefault.@Tooltip": "默认值：尾迹不透明度",
+
+  "text.elytratrails.option.clearTrails" : "清除所有尾迹",
+  "text.elytratrails.option.clearTrails.@Tooltip" : "保存配置时清除世界上的所有尾迹",
+
+  "text.elytratrails.option.applyWind" : "尾迹飘散",
+  "text.elytratrails.option.applyWind.@Tooltip" : "以模拟风力推动尾迹",
+
+  "text.elytratrails.option.windScale" : "风噪强度",
+  "text.elytratrails.option.windScale.@Tooltip" : "施加于风的噪声尺度（越大越明显）",
+
+  "text.elytratrails.option.windSpeed" : "风速",
+  "text.elytratrails.option.windSpeed.@Tooltip" : "施加于尾迹的风速",
+
+
+  "text.elytratrails.option.logTrails" : "记录尾迹",
+  "text.elytratrails.option.logTrails.@Tooltip" : "记录尾迹的创建/删除",
+
+  "text.elytratrails.option.useOldRenderer" : "使用旧版渲染",
+  "text.elytratrails.option.useOldRenderer.@Tooltip" : "何时使用常规渲染器。新系统侵入性较强，故保留此选项以旧方式渲染（半透明会出问题！",
+
+  "text.elytratrails.category.advanced" : "高级尾迹设置",
+
+  "text.elytratrails.category.elytra.advanced" : "高级设置",
+  "text.elytratrails.category.elytra.advancedOthers" : "高级设置",
+
+  "text.elytratrails.option.wingtipVerticalPosition": "垂直翼尖位置",
+  "text.elytratrails.option.wingtipVerticalPosition.@Tooltip" : "垂直翼尖位置：0 为鞘翅底部，1 为鞘翅顶部，0.5 为中部。（需关闭翼尖攻角修正）",
+
+  "text.elytratrails.option.wingtipHorizontalPosition": "水平翼尖位置",
+  "text.elytratrails.option.wingtipHorizontalPosition.@Tooltip" : "水平翼尖位置缩放：1 为鞘翅末端，0 为根部，0.5 为中部。",
+
+  "text.elytratrails.option.wingtipDepthPosition" : "纵深翼尖位置",
+  "text.elytratrails.option.wingtipDepthPosition.@Tooltip" : "翼尖纵深位置缩放：1 为鞘翅后部，0 为前部。（需关闭动态翼尖位置）",
+
+  "text.elytratrails.option.wingtipVerticalPositionOthersDefault": "垂直翼尖位置",
+  "text.elytratrails.option.wingtipVerticalPositionOthersDefault.@Tooltip" : "默认垂直翼尖位置：0 为鞘翅底部，1 为鞘翅顶部，0.5 为中部。（需关闭翼尖攻角修正）",
+
+  "text.elytratrails.option.wingtipHorizontalPositionOthersDefault": "水平翼尖位置",
+  "text.elytratrails.option.wingtipHorizontalPositionOthersDefault.@Tooltip" : "默认水平翼尖位置缩放：1 为鞘翅末端，0 为根部，0.5 为中部。",
+
+  "text.elytratrails.option.wingtipDepthPositionOthersDefault" : "纵深翼尖位置",
+  "text.elytratrails.option.wingtipDepthPositionOthersDefault.@Tooltip" : "默认翼尖纵深位置缩放：1 为鞘翅后部，0 为前部。（需关闭动态翼尖位置）",
+
+
+  "text.elytratrails.option.inputBuffer" : "使用输入缓冲",
+  "text.elytratrails.option.inputBuffer.@Tooltip" : "对旋转的按键判定更宽松。若出现卡顿请关闭。",
+
+  "text.elytratrails.option.shaderOverride": "光影强制发光",
+  "text.elytratrails.option.shaderOverride.@Tooltip" : "开启光影时，部分半透明尾迹会发光，以避免视觉异常",
+
+  "text.elytratrails.option.randomWidthVariationOthersDefault": "宽度变化幅度",
+  "text.elytratrails.option.randomWidthVariationOthersDefault.@Tooltip": "默认值：随机性对其他玩家尾迹宽度的影响幅度",
+
+  "text.elytratrails.option.fadeStartOthersDefault": "尾迹起点淡入",
+  "text.elytratrails.option.fadeStartOthersDefault.@Tooltip": "默认值：尾迹是否在起点处淡入？（需开启半透明尾迹）",
+
+
+  "text.elytratrails.option.fadeStartDistanceOthersDefault": "淡入距离",
+  "text.elytratrails.option.fadeStartDistanceOthersDefault.@Tooltip": "默认值：尾迹淡入需要多长时间？（需开启半透明尾迹）",
+
+  "text.elytratrails.option.lifeTimeFadeOthersDefault": "尾迹随时间淡出",
+  "text.elytratrails.option.lifeTimeFadeOthersDefault.@Tooltip": "默认值：尾迹是否随存在时间逐渐淡出？（需开启半透明尾迹）",
+
+
+  "text.elytratrails.option.resourcePackOverride": "资源包覆盖",
+  "text.elytratrails.option.resourcePackOverride.@Tooltip": "启用后，资源包的尾迹配置也可覆盖玩家尾迹（若资源包中不存在，则回退到同步/默认设置）。",
+
+  "text.elytratrails.option.extendedEmfSupport": "扩展 EMF 支持",
+  "text.elytratrails.option.extendedEmfSupport.@Tooltip": "允许资源包为任意 EMF 模型定义尾迹",
+
+
+  "text.elytratrails.option.prideTrail": "骄傲旗/尾迹贴图",
+  "text.elytratrails.option.prideTrail.@Tooltip": "骄傲旗/尾迹贴图。留空则禁用。示例：rainbow、transgender。新增贴图请放入 assets/elytratrails/textures/trails",
+
+  "text.elytratrails.option.prideTrailRight": "（可选）右侧尾迹的骄傲旗/尾迹贴图",
+  "text.elytratrails.option.prideTrailRight.@Tooltip": "右侧尾迹的骄傲旗/尾迹贴图。留空则与左侧保持一致。",
+
+  "text.elytratrails.option.prideTrailRightOthersDefault": "（可选）右侧尾迹的骄傲旗/尾迹贴图",
+  "text.elytratrails.option.prideTrailRightOthersDefault.@Tooltip": "右侧尾迹的默认骄傲旗/尾迹贴图。留空则与左侧保持一致。",
+
+
+  "text.elytratrails.option.prideTrailOthersDefault": "骄傲旗/尾迹贴图",
+  "text.elytratrails.option.prideTrailOthersDefault.@Tooltip": "默认骄傲旗/尾迹贴图。留空则禁用。示例：rainbow、transgender。新增贴图请放入 assets/elytratrails/textures/trails",
+
+  "text.elytratrails.option.twirlTime1" : "旋转时间（旋转一）",
+  "text.elytratrails.option.twirlTime1.@Tooltip" : "旋转一的持续时间。具体缩放方式随缓动类型而异",
+
+  "text.elytratrails.option.twirlTime2" : "旋转时间（旋转二）",
+  "text.elytratrails.option.twirlTime2.@Tooltip" : "旋转二的持续时间。具体缩放方式随缓动类型而异",
+
+
+  "text.elytratrails.option.easeType1" : "缓动类型（旋转一）",
+  "text.elytratrails.option.easeType1.@Tooltip" : "旋转一使用的缓动函数类型",
+
+  "text.elytratrails.option.easeType2" : "缓动类型（旋转二）",
+  "text.elytratrails.option.easeType2.@Tooltip" : "旋转二使用的缓动函数类型",
+
+  "text.elytratrails.option.axis1" : "旋转轴（旋转一）",
+  "text.elytratrails.option.axis1.@Tooltip" : "旋转一时绕玩家模型旋转所绕的轴",
+
+  "text.elytratrails.option.axis2" : "旋转轴（旋转二）",
+  "text.elytratrails.option.axis2.@Tooltip" : "旋转二时绕玩家模型旋转所绕的轴",
+
+
+
+  "text.elytratrails.option.increaseWidthOverTime": "宽度随存在时间变化",
+  "text.elytratrails.option.increaseWidthOverTime.@Tooltip": "宽度是否按存在时间进行倍率缩放（见下方设置）",
+
+  "text.elytratrails.option.increaseWidthOverTimeOthersDefault": "宽度随存在时间变化",
+  "text.elytratrails.option.increaseWidthOverTimeOthersDefault.@Tooltip": "默认值：宽度是否按存在时间进行倍率缩放（见下方设置）",
+
+  "text.elytratrails.option.startingWidthMultiplier": "宽度起始倍率",
+  "text.elytratrails.option.startingWidthMultiplier.@Tooltip": "尾迹起始处的宽度倍率",
+
+  "text.elytratrails.option.startingWidthMultiplierOthersDefault": "宽度起始倍率",
+  "text.elytratrails.option.startingWidthMultiplierOthersDefault.@Tooltip": "默认值：尾迹起始处的宽度倍率",
+
+
+  "text.elytratrails.option.endingWidthMultiplier": "宽度末端倍率",
+  "text.elytratrails.option.endingWidthMultiplier.@Tooltip": "尾迹末端处的宽度倍率",
+
+  "text.elytratrails.option.endingWidthMultiplierOthersDefault": "宽度末端倍率",
+  "text.elytratrails.option.endingWidthMultiplierOthersDefault.@Tooltip": "默认值：尾迹末端处的宽度倍率",
+
+
+  "text.elytratrails.option.speedBasedAlphaOthersDefault" : "透明度随速度变化",
+  "text.elytratrails.option.speedBasedAlphaOthersDefault.@Tooltip" : "默认值：根据速度改变尾迹不透明度",
+
+  "text.elytratrails.option.minAlphaSpeedOthersDefault" : "不透明度 0 速度",
+  "text.elytratrails.option.minAlphaSpeedOthersDefault.@Tooltip" : "不透明度设为 0 的默认速度",
+
+  "text.elytratrails.option.maxAlphaSpeedOthersDefault" : "不透明度满值速度",
+  "text.elytratrails.option.maxAlphaSpeedOthersDefault.@Tooltip" : "不透明度设为最大的默认速度",
+
+  "text.elytratrails.option.speedBasedWidthOthersDefault" : "宽度随速度变化",
+  "text.elytratrails.option.speedBasedWidthOthersDefault.@Tooltip" : "默认值：根据速度改变尾迹宽度",
+
+  "text.elytratrails.option.minWidthSpeedOthersDefault" : "宽度 0 速度",
+  "text.elytratrails.option.minWidthSpeedOthersDefault.@Tooltip" : "宽度设为 0 的默认速度",
+
+  "text.elytratrails.option.maxWidthSpeedOthersDefault" : "宽度满值速度",
+  "text.elytratrails.option.maxWidthSpeedOthersDefault.@Tooltip" : "宽度设为最大的默认速度",
+
+  "text.elytratrails.option.speedBasedAlpha" : "透明度随速度变化",
+  "text.elytratrails.option.speedBasedAlpha.@Tooltip" : "根据速度改变尾迹不透明度",
+
+  "text.elytratrails.option.minAlphaSpeed" : "不透明度 0 速度",
+  "text.elytratrails.option.minAlphaSpeed.@Tooltip" : "不透明度设为 0 时的速度",
+
+  "text.elytratrails.option.maxAlphaSpeed" : "不透明度满值速度",
+  "text.elytratrails.option.maxAlphaSpeed.@Tooltip" : "不透明度设为最大时的速度",
+
+  "text.elytratrails.option.speedBasedWidth" : "宽度随速度变化",
+  "text.elytratrails.option.speedBasedWidth.@Tooltip" : "根据速度改变尾迹宽度",
+
+  "text.elytratrails.option.minWidthSpeed" : "宽度 0 速度",
+  "text.elytratrails.option.minWidthSpeed.@Tooltip" : "宽度设为 0 时的速度",
+
+  "text.elytratrails.option.maxWidthSpeed" : "宽度满值速度",
+  "text.elytratrails.option.maxWidthSpeed.@Tooltip" : "宽度设为最大时的速度",
+
+  "text.elytratrails.option.aoaBasedAlpha" : "透明度随攻角变化",
+  "text.elytratrails.option.aoaBasedAlpha.@Tooltip" : "根据攻角改变尾迹不透明度",
+
+  "text.elytratrails.option.minAlphaAOA" : "不透明度 0 攻角",
+  "text.elytratrails.option.minAlphaAOA.@Tooltip" : "不透明度设为 0 时的攻角（角度）",
+
+  "text.elytratrails.option.maxAlphaAOA" : "不透明度满值攻角",
+  "text.elytratrails.option.maxAlphaAOA.@Tooltip" : "不透明度设为最大时的攻角（角度）",
+
+  "text.elytratrails.option.aoaBasedWidth" : "宽度随攻角变化",
+  "text.elytratrails.option.aoaBasedWidth.@Tooltip" : "根据攻角改变尾迹宽度",
+
+  "text.elytratrails.option.minWidthAOA" : "宽度 0 攻角",
+  "text.elytratrails.option.minWidthAOA.@Tooltip" : "宽度设为 0 时的攻角（角度）",
+
+  "text.elytratrails.option.maxWidthAOA" : "宽度满值攻角",
+  "text.elytratrails.option.maxWidthAOA.@Tooltip" : "宽度设为最大时的攻角（角度）",
+
+  "text.elytratrails.option.edgeFade" : "尾迹边缘淡出",
+  "text.elytratrails.option.edgeFade.@Tooltip" : "让尾迹在边缘处淡入淡出",
+
+  "text.elytratrails.option.edgeFadeOtherDefaults" : "尾迹边缘淡出",
+  "text.elytratrails.option.edgeFadeOtherDefaults.@Tooltip" : "默认值：让尾迹在边缘处淡入淡出",
+
+  "text.elytratrails.option.aoaBasedAlphaOthersDefault" : "透明度随攻角变化",
+  "text.elytratrails.option.aoaBasedAlphaOthersDefault.@Tooltip" : "根据攻角改变尾迹不透明度",
+
+  "text.elytratrails.option.minAlphaAOAOthersDefault" : "不透明度 0 攻角",
+  "text.elytratrails.option.minAlphaAOAOthersDefault.@Tooltip" : "不透明度设为 0 时的攻角（角度）",
+
+  "text.elytratrails.option.maxAlphaAOAOthersDefault" : "不透明度满值攻角",
+  "text.elytratrails.option.maxAlphaAOAOthersDefault.@Tooltip" : "不透明度设为最大时的攻角（角度）",
+
+  "text.elytratrails.option.aoaBasedWidthOthersDefault" : "宽度随攻角变化",
+  "text.elytratrails.option.aoaBasedWidthOthersDefault.@Tooltip" : "根据攻角改变尾迹宽度",
+
+  "text.elytratrails.option.minWidthAOAOthersDefault" : "宽度 0 攻角",
+  "text.elytratrails.option.minWidthAOAOthersDefault.@Tooltip" : "宽度设为 0 时的攻角（角度）",
+
+  "text.elytratrails.option.maxWidthAOAOthersDefault" : "宽度满值攻角",
+  "text.elytratrails.option.maxWidthAOAOthersDefault.@Tooltip" : "宽度设为最大时的攻角（角度）",
+
+
+  "text.elytratrails.option.useSplines": "平滑尾迹",
+  "text.elytratrails.option.useSplines.@Tooltip": "尾迹是否在采样点之间插值使其更平滑？",
+
+
+  "text.elytratrails.option.distanceTillTrailStart": "尾迹起始前距离",
+  "text.elytratrails.option.distanceTillTrailStart.@Tooltip": "翼尖与尾迹起点之间的间距",
+
+  "text.elytratrails.option.distanceTillTrailEnd": "末端裁减距离",
+  "text.elytratrails.option.distanceTillTrailEnd.@Tooltip": "尾迹末端需要缩短多少",
+
+  "text.elytratrails.option.distanceTillTrailEndOthersDefault": "末端裁减距离",
+  "text.elytratrails.option.distanceTillTrailEndOthersDefault.@Tooltip": "默认值：尾迹末端需要缩短多少",
+
+
+  "text.elytratrails.option.distanceTillTrailStartOthersDefault": "尾迹起始前距离",
+  "text.elytratrails.option.distanceTillTrailStartOthersDefault.@Tooltip": "默认值：翼尖与尾迹起点之间的间距",
+
+  "text.elytratrails.option.tryWithoutEmf" : "无 EMF 模型时尝试资源包尾迹",
+  "text.elytratrails.option.tryWithoutEmf.@Tooltip" : "开启后，对于没有 EMF 模型的尾迹生成器将尝试使用回退方案（观感可能较差，但可让内置资源包中的箭矢尾迹生效）",
+
+  "text.elytratrails.category.general": "通用",
+  "text.elytratrails.category.elytra": "你的尾迹",
+  "text.elytratrails.category.others": "其他玩家的尾迹",
+  "text.elytratrails.category.server": "服务器同步",
+  "text.elytratrails.category.twirling" : "旋转",
+  "text.elytratrails.category.particles": "粒子",
+  "text.elytratrails.category.presets": "预设",
+  "text.elytratrails.category.keybinds": "按键",
+  "text.elytratrails.category.debug": "调试",
+
+  "text.elytratrails.category.keybinds.desc": "鞘翅尾迹按键",
+  "text.elytratrails.category.debug.desc": "鞘翅尾迹调试选项",
+
+  "text.elytratrails.category.general.desc": "通用设置",
+  "text.elytratrails.category.elytra.desc": "适用于你自己的尾迹（鞘翅与第一人称行为）。",
+  "text.elytratrails.category.elytra.desc.export": "若开启“导出为预设”，保存此配置时会导出到 config/elytratrails_presets。之后可在“预设”设置页中应用。必须为预设指定名称。",
+
+  "text.elytratrails.category.server.desc": "服务器同步（仅在服务器也安装本模组时可用！）",
+  "text.elytratrails.category.others.desc": "其他实体/玩家的默认值（未与服务器同步时即为玩家的默认值）",
+  "text.elytratrails.category.particles.desc": "飞行时可选的粒子效果。（冷知识：这才是本模组最初的初衷）",
+  "text.elytratrails.category.twirling.desc" : "设置按键来做些搞怪的旋转！",
+  "text.elytratrails.category.presets.desc": "为你的尾迹加载预设。若在下方选中了预设，保存此配置时将覆盖“你的尾迹”设置。",
+  "text.elytratrails.category.presets.desc.others": "为其他玩家的尾迹加载预设。若在下方选中了预设，保存此配置时将覆盖“其他玩家的尾迹”设置。",
+
+
+  "key.category.elytratrails.skibidi": "鞘翅尾迹按键",
+  "key.elytratrails.toggle": "切换鞘翅尾迹",
+  "text.elytratrails.option.toggle_trails_key": "按键：切换显示全部尾迹",
+  "text.elytratrails.option.toggle_trails_key.@Tooltip" : "用于切换是否显示全部尾迹的按键",
+  "key.elytratrails.continuous_twirl_l_two": "旋转二·左",
+  "text.elytratrails.option.twirl_l_continuous_key_two" : "按键：旋转二左",
+  "text.elytratrails.option.twirl_l_continuous_key_two.@Tooltip" : "执行向左旋转的按键。持续按住即可连续旋转！",
+  "key.elytratrails.continuous_twirl_r_two": "旋转二·右",
+  "text.elytratrails.option.twirl_r_continuous_key_two": "按键：旋转二右",
+  "text.elytratrails.option.twirl_r_continuous_key_two.@Tooltip": "执行向右旋转的按键。持续按住即可连续旋转！",
+  "key.elytratrails.continuous_twirl_r": "旋转一·右",
+  "text.elytratrails.option.twirl_l_continuous_key": "按键：旋转一左",
+  "text.elytratrails.option.twirl_l_continuous_key.@Tooltip": "执行向左旋转的按键。持续按住即可连续旋转！",
+  "key.elytratrails.continuous_twirl_l": "旋转一·左",
+  "text.elytratrails.option.twirl_r_continuous_key": "按键：旋转一右",
+  "text.elytratrails.option.twirl_r_continuous_key.@Tooltip": "执行向右旋转的按键。持续按住即可连续旋转！",
+  "key.elytratrails.twirl_random": "小幅交替旋转·一",
+  "key.elytratrails.twirl_random_two": "小幅交替旋转·二",
+  "key.elytratrails.open_settings": "打开设置",
+  "text.elytratrails.option.open_settings_key": "按键：打开设置",
+  "text.elytratrails.option.open_settings_key.@Tooltip": "打开此菜单的按键！",
+
+  "text.elytratrails.option.twirl_random_key": "按键：小幅交替方向旋转（旋转一）",
+  "text.elytratrails.option.twirl_random_key.@Tooltip" : "执行一次交替方向旋转的按键",
+  "text.elytratrails.option.twirl_random_key_two": "按键：小幅交替方向旋转（旋转二）",
+  "text.elytratrails.option.twirl_random_key_two.@Tooltip" : "执行一次交替方向旋转的按键",
+
+  "text.elytratrails.option.simplifyLighting": "简化光照",
+  "text.elytratrails.option.simplifyLighting.@Tooltip": "简化尾迹光照。可减轻卡顿，但尾迹生成后将不再响应光照变化。（多数尾迹较短，一般不易察觉！）",
+
+  "text.elytratrails.option.fixFallFlyingCrouchBug": "修复原版鞘翅潜行 Bug",
+  "text.elytratrails.option.fixFallFlyingCrouchBug.@Tooltip": "修复鞘翅飞行时无法在天花板下方潜行的 Bug（同时也会让你正好贴在天花板下方潜行）",
+
+  "text.elytratrails.option.disableFallFlyingCrouching" : "禁用鞘翅潜行",
+  "text.elytratrails.option.disableFallFlyingCrouching.@Tooltip" : "飞行时潜行会让尾迹出现明显折角，不如干脆完全禁用！"
+}

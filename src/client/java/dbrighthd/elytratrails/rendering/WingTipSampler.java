@@ -8,6 +8,7 @@ import dbrighthd.elytratrails.compat.emf.EmfAnimationHooks;
 import dbrighthd.elytratrails.compat.emf.EmfWingTipHooks;
 import dbrighthd.elytratrails.config.ModConfig;
 import dbrighthd.elytratrails.config.pack.ResolvedSampleSettings;
+import dbrighthd.elytratrails.config.pack.TrailPackConfigManager;
 import dbrighthd.elytratrails.network.ClientPlayerConfigStore;
 import dbrighthd.elytratrails.network.PlayerConfig;
 import dbrighthd.elytratrails.util.ModelTransformationUtil;
@@ -26,8 +27,6 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.feature.phase.FeatureRenderPhase;
-import net.minecraft.client.renderer.feature.phase.SimpleFeatureRenderPhase;
-import net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
@@ -169,8 +168,7 @@ public class WingTipSampler {
         basePose.last().set(entitySubmit.pose());
 
         Vec3 entityWorldOffset = new Vec3(entityRenderState.x, entityRenderState.y, entityRenderState.z);
-        ModelPart animatedRoot = tryGetAnimatedEntityRoot(entityModel, entity, entityRenderState);
-        int eid = entity.getId();
+        ModelPart animatedRoot = (TrailPackConfigManager.doesEntityHaveOverrides(entity) && !TrailPackConfigManager.doesEntityHaveEmfTrails(entity)) ? null : tryGetAnimatedEntityRoot(entityModel, entity, entityRenderState);        int eid = entity.getId();
 
         if (!ElytraTrailsAPI.entityHasAnyTrailOverrides(entity) && ModStatuses.EMF_LOADED && config.emfSupport) {
             int variant = getModelVariantFromModel(entityModel);

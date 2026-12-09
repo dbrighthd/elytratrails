@@ -39,17 +39,15 @@ public class FallbackConfigMessageScreen extends Screen {
 
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics){
         int centerX = this.width / 2;
         int centerY = this.height / 2;
-
         int top = centerY - PANEL_HEIGHT / 2;
-
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphics);
         guiGraphics.centeredText(this.font, "The Cloth Config mod is required to edit Elytra Contrails settings!", centerX, top+14, 0xFFFFFFFF);
 
     }
+
 
     @Override
     public boolean shouldCloseOnEsc() {

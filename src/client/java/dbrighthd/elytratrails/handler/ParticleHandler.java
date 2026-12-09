@@ -11,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
@@ -76,14 +77,11 @@ public class ParticleHandler {
         return id.toString() + codec.encodeStart(NbtOps.INSTANCE, particleOptions).result().map(o -> ((Tag)o).toString()).orElse("");
     }
 
-    public static ParticleOptions decodeParticle(String newValue)
-    {
+    public static ParticleOptions decodeParticle(String newValue) throws CommandSyntaxException {
         HolderLookup.Provider lookup = VanillaRegistries.createWorldLookup();
 
-        try {
-            return ParticleArgument.readParticle(new StringReader(newValue), lookup);
-        } catch (CommandSyntaxException e) {
-            return null;
-        }
+            StringReader reader = new StringReader(newValue);
+            ParticleType<?> type = ParticleArgument.readParticleType(reader, lookup.lookupOrThrow(Registries.PARTICLE_TYPE));
+            return ParticleArgument.readParticle(ParticleArgument.VALUE_PARSER, reader, (ParticleType<ParticleOptions>)type, lookup);
     }
 }

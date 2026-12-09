@@ -6,7 +6,7 @@ import dbrighthd.elytratrails.config.ModConfig;
 import dbrighthd.elytratrails.config.pack.ResolvedTrailSettings;
 import dbrighthd.elytratrails.rendering.math.SplineInterpolation;
 import dbrighthd.elytratrails.util.ElytraTimeUtil;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -21,6 +21,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.UnknownNullability;
 import org.joml.Vector3f;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -63,7 +64,7 @@ public class TrailRenderer {
         this.manager = manager;
     }
 
-    public void renderAllTrails(@NotNull LevelRenderContext ctx, Map<Integer, List<Emitter>> gatheredThisFrame) {
+    public void renderAllTrails(@UnknownNullability LevelSubmitContext ctx, Map<Integer, List<Emitter>> gatheredThisFrame) {
         submitAllTrails(ctx.poseStack(), ctx.submitNodeCollector(), ctx.gameRenderer().mainCamera(), gatheredThisFrame);
     }
 
@@ -205,7 +206,7 @@ public class TrailRenderer {
                 }
             }
             collector.order(1).submitCustomGeometry(poseStack, renderType, (pose, consumer) -> {
-                useLightMap = renderType == RenderTypes.entityTranslucentEmissive(trail.texture()) || renderType == TrailPipelines.entityTranslucentCull(trail.texture()) || renderType == TrailPipelines.entityTranslucentCullWireFrame(trail.texture()) || renderType == TrailPipelines.entityCutoutLit(trail.texture());
+                useLightMap = renderType == TrailPipelines.entityTranslucentCull(trail.texture()) || renderType == TrailPipelines.entityCutoutLit(trail.texture());
                 totalTrailLength = 0f;
                 currentTime = ElytraTimeUtil.currentMillis();
                 int sizeReal = points.size();
@@ -352,8 +353,10 @@ public class TrailRenderer {
             }
 
             if (trailSettings.enableRandomWidth()) {
-                scaleStart = scaleStart * (float) trailSettings.randomWidthVariation() * ((perlinNoise.get(startPos.x , startPos.y, startPos.z)) + 1);
-                scaleEnd = scaleEnd * (float) trailSettings.randomWidthVariation() * ((perlinNoise.get(endPos.x, endPos.y, endPos.z)) + 1);
+                float maxTrailScaleStart = (float)(scaleStart * (trailSettings.randomWidthVariation() +1));
+                float maxTrailScaleEnd = (float)(scaleEnd * (trailSettings.randomWidthVariation() +1));
+                scaleStart = Mth.lerp((perlinNoise.get(startPos.x , startPos.y, startPos.z)+1)/2,scaleStart,maxTrailScaleStart);
+                scaleEnd = Mth.lerp((perlinNoise.get(endPos.x , endPos.y, endPos.z)+1)/2,scaleEnd,maxTrailScaleEnd);
 
             }
             if (trailSettings.increaseWidthOverTime()) {
@@ -482,7 +485,7 @@ public class TrailRenderer {
     private static float slowStartRamp(float dist, float ramp) {
         if (ramp <= 0) return dist > 0f ? 1f : 0f;
 
-        float t = Mth.clamp(dist / ramp, 0.0f, 1.0f);
+        float t = Math.clamp(dist / ramp, 0.0f, 1.0f);
         return t * t;
     }
 
@@ -738,7 +741,7 @@ public class TrailRenderer {
     private float cameraDistanceFade(float cameraDistBlocks) {
         float denom = (CAMERA_FADE_FULL - CAMERA_FADE_ZERO);
         float t = (cameraDistBlocks - CAMERA_FADE_ZERO) / denom;
-        t = Mth.clamp(t, 0f, 1f);
+        t = Math.clamp(t, 0f, 1f);
         return t * t * (3f - 2f * t);
     }
 

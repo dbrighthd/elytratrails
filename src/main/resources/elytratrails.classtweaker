@@ -10,3 +10,6 @@ accessible field net/minecraft/client/renderer/feature/phase/SimpleFeatureRender
 accessible field net/minecraft/client/renderer/feature/phase/TranslucentFeatureRenderPhase submits Ljava/util/List;
 accessible field net/minecraft/client/player/LocalPlayer crouching Z
 accessible method net/minecraft/world/entity/player/Player canPlayerFitWithinBlocksAndEntitiesWhen (Lnet/minecraft/world/entity/Pose;)Z
+accessible method net/minecraft/commands/arguments/ParticleArgument readParticleType (Lcom/mojang/brigadier/StringReader;Lnet/minecraft/core/HolderGetter;)Lnet/minecraft/core/particles/ParticleType;
+accessible method net/minecraft/commands/arguments/ParticleArgument readParticle (Lnet/minecraft/nbt/TagParser;Lcom/mojang/brigadier/StringReader;Lnet/minecraft/core/particles/ParticleType;Lnet/minecraft/core/HolderGetter$Provider;)Lnet/minecraft/core/particles/ParticleOptions;
+accessible field net/minecraft/commands/arguments/ParticleArgument VALUE_PARSER Lnet/minecraft/nbt/TagParser;

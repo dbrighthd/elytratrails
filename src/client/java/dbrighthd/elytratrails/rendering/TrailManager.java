@@ -377,8 +377,7 @@ public class TrailManager {
                 return false;
             }
         }
-        return (isRolling(entity.getId()) && config.alwaysShowTrailDuringTwirl()) || !config.speedDependentTrail() || (entity.getDeltaMovement().lengthSqr() > config.trailMinSpeed() * config.trailMinSpeed());
-    }
+        return (isRolling(entity.getId()) && config.alwaysShowTrailDuringTwirl()) || !config.speedDependentTrail() || (entity.getKnownSpeed().lengthSqr() > config.trailMinSpeed() * config.trailMinSpeed());    }
 
     public static boolean isEntityTrailValid(ResolvedSampleSettings config, Entity entity) {
         if (entity instanceof Avatar player) {

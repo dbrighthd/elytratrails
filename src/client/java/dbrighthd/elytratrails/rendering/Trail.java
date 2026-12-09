@@ -44,42 +44,16 @@ public record Trail(Identifier texture, List<Point> points, ResolvedTrailSetting
         }
     }
     private static RenderType getRenderType(Identifier texture, ResolvedTrailSettings trailSettings) {
-        if(ConfigManager.getConfig().useVanillaRendertypes) {
-            if (trailSettings.glowingTrails()) {
-                return RenderTypes.entityTranslucentEmissive(texture);
-            } else {
-                if (trailSettings.translucentTrails()) {
-                    return RenderTypes.entityTranslucent(texture);
-                } else {
-                    return RenderTypes.entityCutout(texture);
-                }
-            }
-        }
-        else if (trailSettings.glowingTrails()) {
+
+        if(trailSettings.glowingTrails()) {
             if (trailSettings.translucentTrails()) {
-                if (trailSettings.wireframeTrails()) {
-                    return TrailPipelines.entityTranslucentEmissiveWireFrame(texture);
-                }
                 return TrailPipelines.entityTranslucentEmissiveUnlit(texture);
-            } else {
-                if (trailSettings.wireframeTrails()) {
-                    return TrailPipelines.entityCutoutEmissiveUnlitWireframe(texture);
-                } else {
-                    return TrailPipelines.entityCutoutEmissiveUnlit(texture);
-
-                }
             }
-        } else {
-            if (trailSettings.wireframeTrails()) {
-                return TrailPipelines.entityTranslucentCullWireFrame(texture);
-            } else {
-                if (trailSettings.translucentTrails()) {
-                    return TrailPipelines.entityTranslucentCull(texture);
-                } else {
-                    return TrailPipelines.entityCutoutLit(texture);
-
-                }
-            }
+            return TrailPipelines.entityCutoutEmissiveUnlit(texture);
         }
+        if(trailSettings.translucentTrails()) {
+            return TrailPipelines.entityTranslucentCull(texture);
+        }
+        return TrailPipelines.entityCutoutLit(texture);
     }
 }

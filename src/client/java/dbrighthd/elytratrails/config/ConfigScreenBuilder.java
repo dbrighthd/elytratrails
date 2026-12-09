@@ -15,6 +15,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.commands.CommandSource;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.commands.arguments.ParticleArgument;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleOptions;
@@ -406,7 +409,7 @@ public class ConfigScreenBuilder {
         particles.addEntry(entryBuilder.startStrField(Component.translatable("text.elytratrails.option.particle"), encodedParticle)
                 .setErrorSupplier(s -> {
                     try {
-                        ParticleOptions ignored = ParticleArgument.readParticle(new StringReader(s), lookup);
+                        ParticleOptions ignored = decodeParticle(s);
                         return Optional.empty();
                     } catch (CommandSyntaxException exception) {
                         return Optional.of(Component.translatable(exception.getLocalizedMessage()));
@@ -414,7 +417,13 @@ public class ConfigScreenBuilder {
                 })
                 .setDefaultValue(encodedParticle)
                 .setTooltip(Component.translatable("text.elytratrails.option.particle.@Tooltip"))
-                .setSaveConsumer(newValue -> config.particle = decodeParticle(newValue))
+                .setSaveConsumer(newValue -> {
+                    try {
+                        config.particle = decodeParticle(newValue);
+                    } catch (CommandSyntaxException e) {
+                        config.particle = null;
+                    }
+                })
                 .build());
 
         particles.addEntry(entryBuilder.startIntField(Component.translatable("text.elytratrails.option.particleSpawnsPerTick"), config.particleSpawnsPerTick)
@@ -478,12 +487,6 @@ public class ConfigScreenBuilder {
                 .setDefaultValue(defaultModConfig.simplifyLighting)
                 .setTooltip(Component.translatable("text.elytratrails.option.simplifyLighting.@Tooltip"))
                 .setSaveConsumer(newValue -> config.simplifyLighting = newValue)
-                .build());
-        debug.addEntry(entryBuilder.startBooleanToggle(Component.translatable("text.elytratrails.option.useVanillaRendertypes"), config.useVanillaRendertypes)
-                .setDefaultValue(defaultModConfig.useVanillaRendertypes)
-                .setTooltip(Component.translatable("text.elytratrails.option.useVanillaRendertypes.@Tooltip"))
-                .setSaveConsumer(newValue -> config.useVanillaRendertypes = newValue)
-                .requireRestart()
                 .build());
         debug.addEntry(entryBuilder.startBooleanToggle(Component.translatable("text.elytratrails.option.firstFourLinear"), config.firstFourLinear)
                 .setDefaultValue(defaultModConfig.firstFourLinear)
