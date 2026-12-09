@@ -15,10 +15,6 @@ public class IrisCompat {
     }
 
     public static void registerPipelines() {
-        if (getConfig().useVanillaRendertypes)
-        {
-            return;
-        }
         if (getConfig().alwaysGlowWhenShaderTranslucent) {
             IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_CULL, IrisProgram.EMISSIVE_ENTITIES);
             IrisApi.getInstance().assignPipeline(TrailPipelines.PIPELINE_ENTITY_TRANSLUCENT_CULL_WIREFRAME, IrisProgram.EMISSIVE_ENTITIES);

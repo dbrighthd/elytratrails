@@ -92,8 +92,6 @@ public class ModConfig {
 
     public boolean skipLengthCheck = false;
 
-    public boolean useVanillaRendertypes = false;
-
     public LegacyTrailRender useOldRenderer = LegacyTrailRender.SHADERS;
 
     public enum LegacyTrailRender {
