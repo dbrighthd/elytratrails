@@ -1,8 +1,12 @@
 package dbrighthd.elytratrails.config.pack;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import dbrighthd.elytratrails.network.PlayerConfig;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Supplier;
 
 import static dbrighthd.elytratrails.config.pack.TrailPackConfigManager.parseHexColor;
 
@@ -156,6 +160,10 @@ public record TrailOverrides(JsonObject values) {
     }
 
     public ResolvedTrailSettings resolvedTrailSettings(boolean isLeftWing) {
+        return resolvedTrailSettings(isLeftWing, null);
+    }
+
+    public ResolvedTrailSettings resolvedTrailSettings(boolean isLeftWing, @Nullable Supplier<@Nullable String> textureVariant) {
         return new ResolvedTrailSettings(
                 getBoolean("enableTrail"),
                 getBoolean("enableRandomWidth"),
@@ -166,7 +174,7 @@ public record TrailOverrides(JsonObject values) {
                 getDouble("startRampDistance"),
                 getDouble("endRampDistance"),
                 getDouble("randomWidthVariation"),
-                getTrailColor(isLeftWing),
+                getTrailColor(isLeftWing, textureVariant),
                 getTexture(isLeftWing),
                 getBoolean("fadeStart"),
                 getDouble("fadeStartDistance"),
@@ -213,20 +221,16 @@ public record TrailOverrides(JsonObject values) {
                 getBoolean("useColorOverride"));
     }
 
-    private int resolveColor(String key) {
-        if (!values.has(key) || !values.get(key).isJsonPrimitive()) {
-            return -1;//white
+    private int resolveColorValue(JsonElement value) {
+        if (value instanceof JsonPrimitive primitive) {
+            if (primitive.isNumber()) return value.getAsInt();
+            if (primitive.isString()) return parseHexColor(value.getAsString());
         }
-
-        if (values.get(key).getAsJsonPrimitive().isNumber()) {
-            return values.get(key).getAsInt();
-        }
-
-        if (values.get(key).getAsJsonPrimitive().isString()) {
-            return parseHexColor(values.get(key).getAsString());
-        }
-
         return -1; //white
+    }
+
+    private int resolveColor(String key) {
+        return resolveColorValue(values.get(key));
     }
 
     private String getTexture(boolean isLeftWing) {
@@ -237,7 +241,27 @@ public record TrailOverrides(JsonObject values) {
         return getString("prideTrail");
     }
 
-    private int getTrailColor(boolean isLeftWing) {
-        return getBoolean("useColorBoth") ? resolveColor("color") : (isLeftWing ? resolveColor("color") : resolveColor("colorRight"));
+    private int getTrailColor(boolean isLeftWing, @Nullable Supplier<@Nullable String> textureVariant) {
+        if (textureVariant == null || !(values.get("colors") instanceof JsonObject colorsJson)) {
+            return getDefaultTrailColor(isLeftWing);
+        }
+
+        var variant = textureVariant.get();
+        if (variant == null) {
+            return getDefaultTrailColor(isLeftWing);
+        }
+
+        var color = colorsJson.get(variant);
+        if (color == null) {
+            return getDefaultTrailColor(isLeftWing);
+        }
+
+        return resolveColorValue(color);
+    }
+
+    private int getDefaultTrailColor(boolean isLeftWing) {
+        return getBoolean("useColorBoth")
+                ? resolveColor("color")
+                : resolveColor(isLeftWing ? "color" : "colorRight");
     }
 }

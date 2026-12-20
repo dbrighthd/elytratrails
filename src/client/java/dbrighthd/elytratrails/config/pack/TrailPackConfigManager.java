@@ -29,6 +29,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 import static dbrighthd.elytratrails.ElytraTrailsClient.getConfig;
@@ -408,6 +409,10 @@ public final class TrailPackConfigManager {
     }
 
     public static ResolvedTrailSettings resolve(@Nullable String modelName, @Nullable String boneName, @Nullable PlayerConfig baseConfig, boolean isLeftWing) {
+        return resolve(modelName, boneName, baseConfig, isLeftWing, null);
+    }
+
+    public static ResolvedTrailSettings resolve(@Nullable String modelName, @Nullable String boneName, @Nullable PlayerConfig baseConfig, boolean isLeftWing, @Nullable Supplier<@Nullable String> variant) {
         if (baseConfig == null) return ResolvedTrailSettings.defaults(isLeftWing);
         if (boneName != null) {
             boneName = boneName.substring(boneName.lastIndexOf('/') + 1).replace("EMF_", "");
@@ -424,7 +429,7 @@ public final class TrailPackConfigManager {
         }
         TrailOverrides mergedOverrides = TrailOverrides.fromBase(baseConfig);
         if (!mainConfig.resourcePackOverride && modelName.contains("elytra")) {
-            return mergedOverrides.resolvedTrailSettings(isLeftWing);
+            return mergedOverrides.resolvedTrailSettings(isLeftWing, variant);
         }
         if (modelConfig.defaultOverrides != null) {
             String parentPreset = modelConfig.defaultOverrides.getString("parentPreset");
@@ -459,7 +464,7 @@ public final class TrailPackConfigManager {
         }
 
 
-        ResolvedTrailSettings out = mergedOverrides.resolvedTrailSettings(isLeftWing);
+        ResolvedTrailSettings out = mergedOverrides.resolvedTrailSettings(isLeftWing, variant);
         if (mainConfig.logTrails) {
             LOGGER.info("starting trail from model {} on bone {} with configs: {}", modelName, boneName, out);
 
