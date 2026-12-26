@@ -61,7 +61,7 @@ public class TrailManager {
             deltaT = now - past;
             doWindOffset();
             boolean recordEmitters = true;
-            if ((now - lastSample) < (1000f / modConfig.maxSamplePerSecond)) {
+            if ((now - lastSample) < (long)(1000f / modConfig.maxSamplePerSecond)) {
                 if (modConfig.alwaysSnapTrail) {
                     recordEmitters = false;
                 } else {
