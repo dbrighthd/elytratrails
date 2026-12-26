@@ -651,13 +651,6 @@ public class ConfigScreenBuilder {
                 .setSaveConsumer(newValue -> targetConfig.glowingTrails = newValue)
                 .build());
 
-        advancedOptions.add(entryBuilder.startBooleanToggle(option("wireframeTrails", suffix), targetConfig.wireframeTrails)
-                .setDefaultValue(ConfigScreenBuilder.defaultConfig.wireframeTrails)
-                .setTooltip(tooltip("wireframeTrails", suffix))
-                .setRequirement(() -> !getConfig().useVanillaRendertypes)
-                .setSaveConsumer(newValue -> targetConfig.wireframeTrails = newValue)
-                .build());
-
         advancedOptions.add(entryBuilder.startBooleanToggle(option("trailMovesWithElytraAngle", suffix), targetConfig.trailMovesWithElytraAngle)
                 .setDefaultValue(ConfigScreenBuilder.defaultConfig.trailMovesWithElytraAngle)
                 .setTooltip(tooltip("trailMovesWithElytraAngle", suffix))
