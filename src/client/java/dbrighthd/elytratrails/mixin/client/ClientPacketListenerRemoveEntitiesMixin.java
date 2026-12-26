@@ -1,6 +1,7 @@
 package dbrighthd.elytratrails.mixin.client;
 
 import dbrighthd.elytratrails.handler.ArrowHandler;
+import dbrighthd.elytratrails.rendering.TrailManager;
 import dbrighthd.elytratrails.rendering.TrailSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,7 +25,14 @@ import static dbrighthd.elytratrails.config.ConfigManager.getConfig;
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerRemoveEntitiesMixin {
 
-    @Inject(method = "handleRemoveEntities", at = @At("HEAD"))
+    @Inject(
+            method = "handleRemoveEntities",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/network/PacketProcessor;)V",
+                    shift = At.Shift.AFTER
+            )
+    )
     private void elytraTrails$onRemoveEntities(ClientboundRemoveEntitiesPacket packet, CallbackInfo ci) {
 
         ClientLevel level = Minecraft.getInstance().level;
@@ -32,11 +40,12 @@ public class ClientPacketListenerRemoveEntitiesMixin {
         {
             return;
         }
+        TrailManager trailManager = TrailSystem.getTrailManager();
         for (int id : packet.entityIds()) {
             Entity entity = level.getEntity(id);
             if(!(entity instanceof AbstractArrow && getConfig().arrowOvershoot))
             {
-                TrailSystem.getTrailManager().stopTrail(id);
+                trailManager.stopTrail(id);
             }
         }
     }
