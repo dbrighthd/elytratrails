@@ -303,7 +303,8 @@ public class TrailManager {
             boolean valid = TrailManager.isEntityTrailValid(config, entity);
 
             if (valid) {
-                List<Emitter> emitters = sampler.getEntityTrailEmitterPositions(entity, ctx.getDeltaTracker().getGameTimeDeltaPartialTick(false), config).emitters();
+                WingTipSampler.EntityEmitters entityEmitters = sampler.getEntityTrailEmitterPositions(entity, ctx.getDeltaTracker().getGameTimeDeltaPartialTick(false), config);
+                List<Emitter> emitters = entityEmitters.emitters();
                 double speed = entity.getDeltaMovement().length();
                 if (emitters.isEmpty()) {
                     if (modConfig.logTrails) {
@@ -319,7 +320,7 @@ public class TrailManager {
                     List<Trail> emittedTrails = new ArrayList<>();
                     int emitterId = 0;
                     for (Emitter emitter : emitters) {
-                        emittedTrails.add(Trail.createTrail(entity.getId(), emitter, emitterId, newTrailId(), config.useColorOverride() ? ElytraTrailsAPI.getColorOverrideForEntity(entity) : null, resolvedValues != null ? resolvedValues.resolvedTrailSettings() : null));
+                        emittedTrails.add(Trail.createTrail(entity.getId(), emitter, emitterId, newTrailId(), config.useColorOverride() ? ElytraTrailsAPI.getColorOverrideForEntity(entity) : null, resolvedValues != null ? resolvedValues.resolvedTrailSettings() : null, entityEmitters.textureVariant()));
                         emitterId++;
                     }
 

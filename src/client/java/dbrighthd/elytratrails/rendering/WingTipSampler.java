@@ -10,6 +10,7 @@ import dbrighthd.elytratrails.config.ModConfig;
 import dbrighthd.elytratrails.config.pack.ResolvedSampleSettings;
 import dbrighthd.elytratrails.network.ClientPlayerConfigStore;
 import dbrighthd.elytratrails.network.PlayerConfig;
+import dbrighthd.elytratrails.compat.etf.EtfUtil;
 import dbrighthd.elytratrails.util.ModelTransformationUtil;
 import dbrighthd.elytratrails.util.ShaderChecksUtil;
 import net.minecraft.client.Camera;
@@ -21,6 +22,7 @@ import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
@@ -43,6 +45,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3d;
 
 import java.util.*;
+import java.util.function.Supplier;
 
 import static dbrighthd.elytratrails.ElytraTrailsClient.getConfig;
 import static dbrighthd.elytratrails.compat.ModStatuses.CPM_LOADED;
@@ -64,7 +67,7 @@ public class WingTipSampler {
 
     private record ResolvedEmitterPoint(Vec3 position, boolean visible) {
     }
-    public record EntityEmitters(List<Emitter> emitters, boolean changedModelVariant){}
+    public record EntityEmitters(List<Emitter> emitters, boolean changedModelVariant, @Nullable Supplier<@Nullable String> textureVariant) {}
     public record PlayerEmitters(boolean valid, List<Emitter> emitters){}
     public Map<Integer, List<Emitter>> gatheredTrailsThisFrame = new HashMap<>();
     public CameraRenderState cameraState;
@@ -156,16 +159,27 @@ public class WingTipSampler {
     }
 
     public @NotNull EntityEmitters getEntityTrailEmitterPositions(Entity entity, float partialTick, ResolvedSampleSettings sampleSettings) {
-        if (mc.level == null || ShaderChecksUtil.isShadowPass())  return new EntityEmitters(List.of(),false);
+        if (mc.level == null || ShaderChecksUtil.isShadowPass())  return new EntityEmitters(List.of(),false,null);
         if(entity instanceof ThrowableItemProjectile || entity instanceof FireworkRocketEntity || entity instanceof ExperienceOrb)
         {
-            return new EntityEmitters(List.of(new Emitter(entity.getPosition(partialTick).add(offsetsFromSampleSettings(sampleSettings,-1)),false, entity.getType().toShortString(), "trailSpawner", true)),false);
+            return new EntityEmitters(List.of(new Emitter(entity.getPosition(partialTick).add(offsetsFromSampleSettings(sampleSettings,-1)),false, entity.getType().toShortString(), "trailSpawner", true)),false,null);
         }
         ModelFeatureRenderer.Submit<?> entitySubmit = extractEntityRenderState(entity, partialTick);
 
-        if (entitySubmit == null || !(entitySubmit.model() instanceof EntityModel<?> entityModel) || !(entitySubmit.state() instanceof EntityRenderState entityRenderState)) {
-            return new EntityEmitters(List.of(), false);
+        if (entitySubmit == null || !(entitySubmit.state() instanceof EntityRenderState entityRenderState)) {
+            return new EntityEmitters(List.of(), false, null);
         }
+
+        @Nullable Supplier<@Nullable String> textureVariant = ModStatuses.ETF_LOADED ? (() ->
+                (Object) mc.getEntityRenderDispatcher().getRenderer(entity) instanceof LivingEntityRenderer<?, ?, ?> livingRenderer
+                        ? EtfUtil.getTextureVariantFromEntity(entity, EtfUtil.getTexture(livingRenderer, entityRenderState))
+                        : null
+        ) : null;
+
+        if (!(entitySubmit.model() instanceof EntityModel<?> entityModel)) {
+            return new EntityEmitters(List.of(), false, textureVariant);
+        }
+
         setupAnyModelAnim(entityModel, entityRenderState);
         PoseStack basePose = new PoseStack();
         basePose.last().set(entitySubmit.pose());
@@ -180,7 +194,7 @@ public class WingTipSampler {
             if (!emfCacheGeneric.containsKey(eid) || !(emfCacheGeneric.get(eid).variant() == variant)) {
                 List<EmfWingTipHooks.SpawnerPath> found = EmfWingTipHooks.findAllSpawnerPathsGeneric(animatedRoot);
                 emfCacheGeneric.put(eid, new EmfInfo(entity.getType().toShortString(), variant, getSpawnersInfo(found)));
-                return new EntityEmitters(List.of(), true);
+                return new EntityEmitters(List.of(), true, textureVariant);
             }
 
             EmfInfo emfInfo = emfCacheGeneric.get(eid);
@@ -190,17 +204,17 @@ public class WingTipSampler {
                 if (config.alwaysSnapTrail) {
                     putOrAppendGatheredThisFrame(eid, gatheredTrails);
                 }
-                return new EntityEmitters(gatheredTrails,false);
+                return new EntityEmitters(gatheredTrails,false,textureVariant);
             }
         }
         if(!sampleSettings.useWithoutEmf() || entity instanceof Avatar) {
-            return new EntityEmitters(List.of(), false);
+            return new EntityEmitters(List.of(), false, textureVariant);
         }
         List<Emitter> gatheredTrails = getVanillaTrailEmittersGeneric(basePose, animatedRoot, entityModel, entityWorldOffset, entity, sampleSettings);
         if (config.alwaysSnapTrail) {
             putOrAppendGatheredThisFrame(eid, gatheredTrails);
         }
-        return new EntityEmitters(gatheredTrails,false);
+        return new EntityEmitters(gatheredTrails,false,textureVariant);
     }
 
     public void removeFromEmfCache(int eid) {
