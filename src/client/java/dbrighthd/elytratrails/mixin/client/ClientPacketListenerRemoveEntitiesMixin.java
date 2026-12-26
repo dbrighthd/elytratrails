@@ -1,5 +1,6 @@
 package dbrighthd.elytratrails.mixin.client;
 
+import dbrighthd.elytratrails.rendering.TrailManager;
 import dbrighthd.elytratrails.rendering.TrailSystem;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
@@ -23,8 +24,9 @@ public class ClientPacketListenerRemoveEntitiesMixin {
             )
     )
     private void elytraTrails$onRemoveEntities(ClientboundRemoveEntitiesPacket packet, CallbackInfo ci) {
+        TrailManager trailManager = TrailSystem.getTrailManager();
         for (int id : packet.getEntityIds()) {
-            TrailSystem.getTrailManager().stopTrail(id);
+            trailManager.stopTrail(id);
         }
     }
 }

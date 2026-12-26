@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import dbrighthd.elytratrails.config.pack.TrailPackConfigManager;
 import dbrighthd.elytratrails.network.GetAllRequestC2SPayload;
+import dbrighthd.elytratrails.rendering.TrailManager;
 import dbrighthd.elytratrails.rendering.TrailSystem;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -44,9 +45,10 @@ public class CommandHandler {
     }
 
     private static int clearCommand(CommandContext<FabricClientCommandSource> context) {
-        int trailcount = TrailSystem.getTrailManager().trailsNumber();
-        int activetrailcount = TrailSystem.getTrailManager().activeTrailsNumber();
-        TrailSystem.getTrailManager().removeAllTrails();
+        TrailManager trailManager = TrailSystem.getTrailManager();
+        int trailcount = trailManager.trailsNumber();
+        int activetrailcount = trailManager.activeTrailsNumber();
+        trailManager.removeAllTrails();
 
         context.getSource().sendFeedback(
                 Component.literal("Cleared " + trailcount + " trails, " + activetrailcount + " of which were active.")
@@ -55,8 +57,9 @@ public class CommandHandler {
     }
 
     private static int debugCommand(CommandContext<FabricClientCommandSource> context) {
-        int trailcount = TrailSystem.getTrailManager().trailsNumber();
-        int activetrailcount = TrailSystem.getTrailManager().activeTrailsNumber();
+        TrailManager trailManager = TrailSystem.getTrailManager();
+        int trailcount = trailManager.trailsNumber();
+        int activetrailcount = trailManager.activeTrailsNumber();
         context.getSource().sendFeedback(Component.literal("Stored Configs: " + CLIENT_PLAYER_CONFIGS.size()));
         for (var pair : CLIENT_PLAYER_CONFIGS.entrySet()) {
             context.getSource().sendFeedback(Component.literal(pair.getValue().playerName()));
