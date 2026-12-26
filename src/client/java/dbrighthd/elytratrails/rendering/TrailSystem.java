@@ -1,9 +1,11 @@
 package dbrighthd.elytratrails.rendering;
 
+import dbrighthd.elytratrails.ElytraTrails;
 import dbrighthd.elytratrails.ElytraTrailsClient;
 import dbrighthd.elytratrails.config.ModConfig;
 import dbrighthd.elytratrails.util.ShaderChecksUtil;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.minecraft.client.Minecraft;
 
 public class TrailSystem {
 
@@ -31,6 +33,13 @@ public class TrailSystem {
     }
 
     public static TrailManager getTrailManager() {
+        if (!Minecraft.getInstance().isSameThread()) {
+            ElytraTrails.LOGGER.error(
+                    "Off-thread access from {}",
+                    Thread.currentThread(),
+                    new IllegalStateException("Expected Minecraft client thread")
+            );
+        }
         return manager;
     }
 
